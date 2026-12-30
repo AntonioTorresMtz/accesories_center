@@ -2,15 +2,34 @@
 include("db.php");
 $conn = conectar();
 include("includes/header.php");
-if (isset($_SESSION['exito_Faltante'])) {
-    echo "<script type='text/javascript'>Swal.fire(
-                    'Nueva mica Curva!',
-                    'Se ha guardado la mica exitosamente!',
-                    'success'
-                  )</script>";
-    unset($_SESSION['exito_Faltante']);
+if (isset($_SESSION['mensaje_Faltante'])) {
+
+    $mensaje = $_SESSION['mensaje_Faltante'];
+
+    if ($mensaje === 'proveedor') {
+        echo "<script>
+            Swal.fire(
+                '¡Encargo registrado!',
+                'Se guardó correctamente el proveedor.',
+                'success'
+            );
+        </script>";
+    }
+
+    if ($mensaje === 'completado') {
+        echo "<script>
+            Swal.fire(
+                '¡Faltante completado!',
+                'El registro se actualizó correctamente.',
+                'success'
+            );
+        </script>";
+    }
+
+    unset($_SESSION['mensaje_Faltante']);
 }
 ?>
+
 <div class="container">
     <h1>Teléfonos</h1>
     <div class="row">
@@ -49,9 +68,9 @@ if (isset($_SESSION['exito_Faltante'])) {
                     <tbody id="result">
                         <?php
                         $query = "SELECT id_faltante, descripcion, fecha, proveedor
-              FROM faltantes
-              WHERE completado = 0
-              ORDER BY fecha DESC";
+                                FROM faltantes
+                                WHERE completado = 0
+                                ORDER BY fecha DESC";
 
                         $res = $conn->query($query);
 
@@ -78,7 +97,7 @@ if (isset($_SESSION['exito_Faltante'])) {
                 <button type='button'
                     class='btn btn-secondary btn-sm'
                     disabled>
-                    Encargado: " . htmlspecialchars($row['encargado']) . "
+                    Encargado: " . htmlspecialchars($row['proveedor']) . "
                 </button>";
                             }
 
@@ -133,7 +152,7 @@ if (isset($_SESSION['exito_Faltante'])) {
                         </label>
 
                         <input type="text"
-                            name="encargado"
+                            name="proveedor"
                             id="encargado"
                             class="form-control"
                             placeholder="Nombre del proveedor o persona"

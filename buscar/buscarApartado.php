@@ -52,6 +52,7 @@ function defecto()
     $query = "SELECT e.nombre_estado, PK_apartado, producto, precio, tiempo_apartado, nombre_cliente, cantidad_restante, fecha_inicio
     FROM tbl_apartado a
     INNER JOIN cat_estado_apartado e ON e.PK_estado_apartado = a.FK_estado_apartado
+    WHERE cantidad_restante > 0
     ORDER BY PK_apartado DESC";
 
     $res = $mysqli->query($query);
